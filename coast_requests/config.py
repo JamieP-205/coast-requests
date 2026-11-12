@@ -17,6 +17,9 @@ class Config:
     # The secret Netlify signs each form notification with.
     NETLIFY_WEBHOOK_SECRET = os.environ.get("NETLIFY_WEBHOOK_SECRET", "")
 
+    # A request notification or sign-in is a few KB, so anything bigger is refused before it's read.
+    MAX_CONTENT_LENGTH = 64 * 1024
+
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
     SESSION_COOKIE_SECURE = os.environ.get("FLASK_DEBUG") != "1"

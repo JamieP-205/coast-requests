@@ -44,6 +44,12 @@ def test_an_unsigned_request_is_refused(app, client):
     assert response.status_code == 401
 
 
+def test_a_very_large_request_is_refused(app, client):
+    response = send_request(client, message="x" * 100 * 1024)
+    assert response.status_code == 413
+    assert stored(app) == []
+
+
 def test_a_changed_body_fails_the_signature_check():
     body = b'{"song": "Carlingford Bay"}'
     token = jwt.encode({"sha256": hashlib.sha256(body).hexdigest()}, WEBHOOK_SECRET, algorithm="HS256")
