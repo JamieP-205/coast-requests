@@ -55,10 +55,16 @@ def test_requests_are_shown_as_text_not_html(signed_in):
 
 def test_changing_a_request_needs_signing_in(app, client):
     send_request(client, song="Carlingford Bay")
-    response = client.post(f"/requests/{request_id(app, 'Carlingford Bay')}/played")
-    assert response.status_code in (302, 400)
+    song_id = request_id(app, "Carlingford Bay")
+    # A valid CSRF token, so it's the sign-in check that stops these and not the form check.
+    csrf = csrf_from(client.get("/login"))
+    for action in ("played", "not-played", "remove"):
+        response = client.post(f"/requests/{song_id}/{action}", data={"csrf": csrf})
+        assert response.status_code == 302
+        assert response.headers["Location"].endswith("/login")
     with app.app_context():
         assert db.session.scalar(select(SongRequest)).played_at is None
+    assert client.get("/updates").headers["Location"].endswith("/login")
 
 
 def test_the_page_can_tell_when_new_requests_arrive(signed_in):
