@@ -28,7 +28,9 @@ def start(app, address=None):
     page = client.get("/login")
     assert "Open the demo board" in page.get_data(as_text=True)
     response = client.post("/demo/start", data={"csrf": csrf(page)})
+    # A busy demo also redirects, but back to the sign-in page rather than to the board.
     assert response.status_code == 302
+    assert response.location == "/"
     return client
 
 
@@ -176,4 +178,5 @@ def test_a_forged_earlier_address_cant_use_up_someone_elses_limit(demo, monkeypa
     monkeypatch.setattr(d, "CLIENT_LIVE_BOARDS", 2)
     start(demo, "10.5.0.1, 10.5.0.50")
     start(demo, "10.5.0.1, 10.5.0.51")
-    start(demo, "10.5.0.1")
+    # Both boards above count against 10.5.0.50 and 10.5.0.51, so 10.5.0.1 still gets its own.
+    assert start(demo, "10.5.0.1").get("/").status_code == 200
