@@ -6,9 +6,10 @@
   <div class="card">
     <h1>Song requests demo</h1>
     <p class="intro">
-      Try the board Coast Internet Radio's presenter uses during live shows. You get your own copy with
-      fictional requests: tap Played as you go, or add a pretend listener request. It isn't connected to the
-      station, and it's deleted after an hour without activity.
+      A song request board built for Coast Internet Radio's live shows. Requests from the website land in
+      one list, oldest first, and the presenter ticks them off as they're played. This is your own demo copy
+      with fictional requests: tap Played, or add a pretend request. It isn't connected to the station, and
+      it's deleted after an hour without activity.
     </p>
     {% for message in get_flashed_messages() %}
       <p class="problem" role="alert">{{ message }}</p>

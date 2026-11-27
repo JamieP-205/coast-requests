@@ -4,9 +4,9 @@
 
 [![Tests](https://github.com/JamieP-205/coast-requests/actions/workflows/test.yml/badge.svg)](https://github.com/JamieP-205/coast-requests/actions/workflows/test.yml)
 
-Song requests from the [Coast Internet Radio](https://coastinternetradio.com) website, in one list Jim can work through during his live shows.
+A song request board built for [Coast Internet Radio](https://coastinternetradio.com)'s live shows. Requests from the website land in one list, oldest first, and the presenter taps **Played** as they go.
 
-Before this, requests only arrived by email, so Jim had to search his inbox mid-show. Now each request also appears on a board, oldest first, and he taps **Played** as he goes.
+The station's requests arrive by email, which means searching an inbox mid-show. The board puts each one in order instead, so nothing gets missed.
 
 ![The request board: three song requests waiting with a green Played button beside each, and one under Played recently.](docs/board.webp)
 
