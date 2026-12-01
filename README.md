@@ -4,9 +4,9 @@
 
 [![Tests](https://github.com/JamieP-205/coast-requests/actions/workflows/test.yml/badge.svg)](https://github.com/JamieP-205/coast-requests/actions/workflows/test.yml)
 
-A song request board built for [Coast Internet Radio](https://coastinternetradio.com)'s live shows. Requests from the website land in one list, oldest first, and the presenter taps **Played** as they go.
+A song request board built for [Coast Internet Radio](https://coastinternetradio.com)'s live shows. Requests from the website land in one list, oldest first, and the presenter taps **Played** as they go. It's now a public demo; the station takes requests through its website form.
 
-The station's requests arrive by email, which means searching an inbox mid-show. The board puts each one in order instead, so nothing gets missed.
+When it was built, the station's requests arrived by email, which meant searching an inbox mid-show. The board puts each one in order instead, so nothing gets missed.
 
 ![The request board: three song requests waiting with a green Played button beside each, and one under Played recently.](docs/board.webp)
 
@@ -20,6 +20,8 @@ The station's requests arrive by email, which means searching an inbox mid-show.
 
 ## How it works
 
+When it's connected to the station's form:
+
 1. A listener fills in the request form on coastinternetradio.com.
 2. Netlify Forms emails it to the station, as before, and also sends it here as an outgoing webhook.
 3. The app checks Netlify's signature, then stores the request in a SQLite database.
@@ -27,7 +29,7 @@ The station's requests arrive by email, which means searching an inbox mid-show.
 
 ## Built with
 
-Python, Flask, Flask-SQLAlchemy (SQLAlchemy 2), Jinja templates, PyJWT for checking Netlify's signature, and pytest. Hosted on PythonAnywhere.
+Python, Flask, Flask-SQLAlchemy (SQLAlchemy 2), Jinja templates, PyJWT for checking Netlify's signature, and pytest. The demo is hosted on Render; the station's copy on PythonAnywhere is no longer running.
 
 ```
 coast_requests/
@@ -81,4 +83,4 @@ They cover the webhook signature, duplicate and unwanted submissions, sign-in, C
 
 ## How I use AI on this project
 
-I built this in October 2026. Claude Code assisted with coding. The idea came from how Jim was handling requests during his shows. I set up the hosting on PythonAnywhere, connected the Coast website's request form to it with a Netlify webhook, tested it and look after it.
+I built this in October 2026. Claude Code assisted with coding. The idea came from how Jim was handling requests during his shows. I set up the hosting on PythonAnywhere, connected the Coast website's request form to it with a Netlify webhook, and tested it. That copy is no longer running.
