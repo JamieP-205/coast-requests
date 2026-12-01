@@ -1,5 +1,5 @@
 """Coast Requests: song requests from the Coast Internet Radio website, in one
-list Jim can work through during his live shows."""
+list, built so Jim could work through them during his live shows."""
 
 import os
 

@@ -1,6 +1,7 @@
 # Deploying to PythonAnywhere
 
-The app runs on a free PythonAnywhere account. Netlify sends each song request
+The station's copy ran on a free PythonAnywhere account and is no longer running.
+These are the steps to set one up. Once connected, Netlify sends each song request
 from coastinternetradio.com to it as a signed webhook.
 
 Replace `USERNAME` below with your PythonAnywhere username.
