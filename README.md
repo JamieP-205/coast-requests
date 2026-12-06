@@ -22,6 +22,16 @@ When it was built, the station's requests arrived by email, which meant searchin
 
 When it's connected to the station's form:
 
+```mermaid
+flowchart LR
+    listener["Listener"] -->|request form| forms["Netlify Forms<br/>coastinternetradio.com"]
+    forms -->|email, as before| inbox["Station inbox"]
+    forms -->|signed webhook| webhook["Flask app<br/>checks the signature"]
+    webhook --> db[("SQLite<br/>song_requests")]
+    db --> board["Request board"]
+    jim["Jim, signed in"] -->|"Played / Not played yet"| board
+```
+
 1. A listener fills in the request form on coastinternetradio.com.
 2. Netlify Forms emails it to the station, as before, and also sends it here as an outgoing webhook.
 3. The app checks Netlify's signature, then stores the request in a SQLite database.
