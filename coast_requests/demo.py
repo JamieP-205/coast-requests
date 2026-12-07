@@ -162,8 +162,10 @@ def create_demo_app():
         "NETLIFY_WEBHOOK_SECRET": "",
         "PERMANENT_SESSION_LIFETIME": timedelta(seconds=IDLE_SECONDS),
         "MAX_CONTENT_LENGTH": 16 * 1024,
-        # X-Forwarded-For entries added by trusted proxies, counted from the right. 0 = per-visitor limits off.
-        "TRUSTED_PROXY_HOPS": int(os.environ.get("TRUSTED_PROXY_HOPS", "0")),
+        # The header the host's proxy puts the visitor's address in. Render sends every request through
+        # Cloudflare, which sets CF-Connecting-IP and refuses requests that already have one. Empty = per-visitor
+        # limits off.
+        "CLIENT_IP_HEADER": os.environ.get("CLIENT_IP_HEADER", "CF-Connecting-IP").strip(),
     })
     db.session = db._make_scoped_session({"class_": SandboxSession})
     sandboxes = Sandboxes()
@@ -196,13 +198,12 @@ def create_demo_app():
             lock.release()
 
     def client_address():
-        # Only the entry the hosting proxy adds (TRUSTED_PROXY_HOPS from the right) is used, so nobody can
-        # claim someone else's address. With no trusted hop set, per-visitor limits are off.
-        hops = app.config.get("TRUSTED_PROXY_HOPS", 0)
-        forwarded = [a.strip() for a in request.headers.get("X-Forwarded-For", "").split(",") if a.strip()]
-        if hops < 1 or len(forwarded) < hops:
-            return None
-        return forwarded[-hops]
+        # Only a header the hosting proxy writes itself is used, so nobody can claim someone else's address.
+        # X-Forwarded-For isn't: Cloudflare appends to whatever the visitor sent. With no header set, or none
+        # on the request, per-visitor limits are off.
+        header = app.config.get("CLIENT_IP_HEADER", "")
+        address = request.headers.get(header, "").strip() if header else ""
+        return address or None
 
     @bp.post("/demo/start")
     def start():
