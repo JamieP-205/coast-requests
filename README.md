@@ -4,7 +4,7 @@
 
 [![Tests](https://github.com/JamieP-205/coast-requests/actions/workflows/test.yml/badge.svg)](https://github.com/JamieP-205/coast-requests/actions/workflows/test.yml)
 
-A song request board built for [Coast Internet Radio](https://coastinternetradio.com)'s live shows. Requests from the website land in one list, oldest first, and the presenter taps **Played** as they go. It's now a public demo; the station takes requests through its website form.
+A song request board built for [Coast Internet Radio](https://coastinternetradio.com)'s live shows. Requests from the website land in one list, oldest first, and the presenter taps **Played** as they go. It's now a public demo; the station takes requests through its website form while Jim is live.
 
 When it was built, the station's requests arrived by email, which meant searching an inbox mid-show. The board puts each one in order instead, so nothing gets missed.
 
