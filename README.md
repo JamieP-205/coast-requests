@@ -93,4 +93,4 @@ They cover the webhook signature, duplicate and unwanted submissions, sign-in, C
 
 ## How I use AI on this project
 
-I built this in October 2026. Claude Code assisted with coding. The idea came from how Jim was handling requests during his shows. I set up the hosting on PythonAnywhere, connected the Coast website's request form to it with a Netlify webhook, and tested it. That copy is no longer running.
+I developed this in October 2026 with coding help from Claude Code. Codex later helped implement and check the demo’s listener form. The idea came from how Jim was handling requests during his shows. I set up the hosting on PythonAnywhere, connected the Coast website's request form to it with a Netlify webhook, and tested it. That copy is no longer running.
